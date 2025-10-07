@@ -38,8 +38,26 @@ export async function POST(request: NextRequest) {
       
       // Se o produto tem um ID do Stripe, usar o produto existente
       if (item.product.stripeProductId) {
+        // Os IDs fornecidos são product_id, não price_id
+        // Para usar product_id existente, precisamos criar um price_data com product_data
+        const imageUrl = item.product.image.startsWith('http') 
+          ? item.product.image 
+          : `${YOUR_DOMAIN}${item.product.image}`;
+        
         return {
-          price: item.product.stripeProductId, // Usar o ID do produto Stripe como price_id
+          price_data: {
+            currency: 'brl',
+            product_data: {
+              name: item.product.name,
+              description: item.product.description,
+              images: [imageUrl],
+              metadata: {
+                auraId: item.product.id,
+                stripeProductId: item.product.stripeProductId,
+              },
+            },
+            unit_amount: Math.round(item.product.price * 100), // Converter para centavos
+          },
           quantity: item.quantity,
         };
       }
