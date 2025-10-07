@@ -26,18 +26,31 @@ export async function POST(request: NextRequest) {
     // Usar abordagem baseada no exemplo oficial do Stripe
     console.log('Criando line items com price_data...');
     
-    const YOUR_DOMAIN = process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000';
+    // Detectar o domínio automaticamente baseado no request
+    const protocol = request.headers.get('x-forwarded-proto') || 'http';
+    const host = request.headers.get('host') || 'localhost:3000';
+    const YOUR_DOMAIN = process.env.NEXT_PUBLIC_BASE_URL || `${protocol}://${host}`;
     console.log('YOUR_DOMAIN:', YOUR_DOMAIN);
     
-    const lineItems = items.map((item: { product: { id: string; name: string; description: string; image: string; price: number }; quantity: number }) => {
-      // Converter URL relativa para URL completa usando o domínio
+    const lineItems = items.map((item: { product: { id: string; name: string; description: string; image: string; price: number; stripeProductId?: string }; quantity: number }) => {
+      console.log('Processando produto:', item.product.name);
+      console.log('Stripe Product ID:', item.product.stripeProductId);
+      
+      // Se o produto tem um ID do Stripe, usar o produto existente
+      if (item.product.stripeProductId) {
+        return {
+          price: item.product.stripeProductId, // Usar o ID do produto Stripe como price_id
+          quantity: item.quantity,
+        };
+      }
+      
+      // Fallback: criar produto dinamicamente (para produtos sem stripeProductId)
       const imageUrl = item.product.image.startsWith('http') 
         ? item.product.image 
         : `${YOUR_DOMAIN}${item.product.image}`;
       
-      console.log('Processando produto:', item.product.name);
-      console.log('Imagem original:', item.product.image);
-      console.log('Imagem convertida:', imageUrl);
+      console.log('Criando produto dinamicamente para:', item.product.name);
+      console.log('Imagem:', imageUrl);
       
       return {
         price_data: {
@@ -45,12 +58,12 @@ export async function POST(request: NextRequest) {
           product_data: {
             name: item.product.name,
             description: item.product.description,
-            images: [imageUrl], // Usar URL completa do domínio
+            images: [imageUrl],
             metadata: {
               auraId: item.product.id,
             },
           },
-          unit_amount: Math.round(item.product.price * 100), // Converter para centavos
+          unit_amount: Math.round(item.product.price * 100),
         },
         quantity: item.quantity,
       };

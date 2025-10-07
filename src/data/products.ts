@@ -10,7 +10,8 @@ export const products: Product[] = [
     ingredients: ['Ácido Hialurônico Natural', 'Óleos Essenciais', 'Vitamina E', 'Aloe Vera'],
     benefits: ['Hidratação profunda', 'Pele mais macia', 'Reduz linhas de expressão', 'Sem parabenos'],
     category: 'Hidratantes',
-    inStock: true
+    inStock: true,
+    stripeProductId: 'prod_TBs23d0rim09if'
   },
   {
     id: '2',
@@ -21,7 +22,8 @@ export const products: Product[] = [
     ingredients: ['Vitamina C Orgânica', 'Extratos de Frutas', 'Ácido Ferúlico', 'Resveratrol'],
     benefits: ['Proteção antioxidante', 'Reduz manchas', 'Estimula colágeno', 'Anti-envelhecimento'],
     category: 'Sérums',
-    inStock: true
+    inStock: true,
+    stripeProductId: 'prod_TBs301dmwBwgGX'
   },
   {
     id: '3',
@@ -32,7 +34,8 @@ export const products: Product[] = [
     ingredients: ['Hidratante Natural', 'Serum Antioxidante', 'Água Micelar', 'Protetor Solar', 'Máscara Facial', 'Creme Hidratante'],
     benefits: ['Rotina completa', 'Economia de 20%', 'Guia de uso incluso', 'Resultados garantidos'],
     category: 'Kits',
-    inStock: true
+    inStock: true,
+    stripeProductId: 'prod_TBs4RUedkhTHD1'
   },
   {
     id: '4',
@@ -43,7 +46,8 @@ export const products: Product[] = [
     ingredients: ['Água Micelar', 'Extrato de Camomila', 'Ácido Salicílico Suave', 'Glicerina'],
     benefits: ['Remove impurezas', 'Não resseca', 'Adequado para pele sensível', 'Uso diário'],
     category: 'Limpeza',
-    inStock: true
+    inStock: true,
+    stripeProductId: 'prod_TBs5mERDeDun1T'
   },
   {
     id: '5',
@@ -54,7 +58,8 @@ export const products: Product[] = [
     ingredients: ['Argila Verde', 'Água de Coco', 'Extrato de Chá Verde', 'Óleo de Jojoba'],
     benefits: ['Purifica poros', 'Remove toxinas', 'Revitaliza pele', 'Efeito detox'],
     category: 'Máscaras',
-    inStock: true
+    inStock: true,
+    stripeProductId: 'prod_TBsIwE8lLmAZ7h'
   },
   {
     id: '6',
@@ -65,7 +70,8 @@ export const products: Product[] = [
     ingredients: ['Filtros UV', 'Vitamina E', 'Ácido Hialurônico', 'Óxido de Zinco'],
     benefits: ['Proteção UVA/UVB', 'Textura leve', 'Não oleoso', 'Resistente à água'],
     category: 'Proteção Solar',
-    inStock: true
+    inStock: true,
+    stripeProductId: 'prod_TBsJxUe9xtsWAv'
   },
   {
     id: '7',
@@ -76,7 +82,8 @@ export const products: Product[] = [
     ingredients: ['Ácido Hialurônico', 'Cafeína', 'Vitamina K', 'Extrato de Pepino'],
     benefits: ['Reduz olheiras', 'Diminui inchaço', 'Hidrata a área dos olhos', 'Textura refrescante'],
     category: 'Cuidados com os Olhos',
-    inStock: true
+    inStock: true,
+    stripeProductId: 'prod_TBsXW9SGp7PefK'
   }
 ];
 

@@ -8,6 +8,7 @@ export interface Product {
   benefits: string[];
   category: string;
   inStock?: boolean;
+  stripeProductId?: string;
 }
 
 export interface CartItem {
