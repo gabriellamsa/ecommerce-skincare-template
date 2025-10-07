@@ -1,62 +1,73 @@
-# AURA - Landing Page de Skincare Natural
+# E-commerce Skincare Template
 
-Uma landing page moderna e responsiva especializada em produtos de skincare natural e orgânico. O projeto apresenta um design minimalista com paleta de cores coral pastel, focando na experiência do usuário e conversão.
+Template completo de e-commerce para produtos de skincare desenvolvido com Next.js 15, TypeScript e integração Stripe. Perfeito para sites pessoais de vendas de produtos de beleza e cuidados com a pele.
 
-## ✨ Características
+## 🚀 Funcionalidades Implementadas
 
-- **Design Minimalista**: Interface limpa e moderna com paleta coral pastel
-- **Totalmente Responsivo**: Otimizado para desktop, tablet e mobile
-- **Performance Otimizada**: Carregamento rápido com Next.js 15
-- **SEO Friendly**: Meta tags e estrutura otimizada para busca
-- **Acessibilidade**: Design inclusivo e navegação intuitiva
+### 🛒 **Sistema de E-commerce Completo**
 
-## 🎨 Seções da Landing Page
+- **Catálogo de Produtos**: 7 produtos de skincare com descrições detalhadas
+- **Carrinho de Compras**: Gerenciamento de estado com Context API
+- **Checkout Seguro**: Integração completa com Stripe para pagamentos
+- **Páginas de Produto**: Detalhes individuais com ingredientes e benefícios
+- **Página de Sucesso**: Confirmação de compra após pagamento
 
-### 🏠 **Hero Section**
+### 🎨 **Interface e Design**
 
-- Apresentação da marca com call-to-action principal
-- Imagem impactante e mensagem clara
-- Botões de ação direcionando para produtos
+- **Design Responsivo**: Mobile-first com Tailwind CSS
+- **Paleta Coral Pastel**: Tema moderno e elegante
+- **Componentes Modulares**: Arquitetura escalável e reutilizável
+- **Navegação Intuitiva**: Menu responsivo e user-friendly
 
-### 🛍️ **Catálogo de Produtos**
+### 🔧 **Funcionalidades Técnicas**
 
-- **Hidratante Natural**: Com ácido hialurônico e óleos essenciais
-- **Sérum Antioxidante**: Vitamina C e ingredientes naturais
-- **Kit Completo**: Pacote completo para rotina de skincare
-- Informações detalhadas, ingredientes e opções de parcelamento
+- **Context API**: Gerenciamento global do carrinho
+- **Hooks Customizados**: useStripeCheckout para integração de pagamento
+- **API Routes**: Endpoint `/api/checkout` para processamento de pedidos
+- **TypeScript**: Tipagem completa para maior confiabilidade
+- **SEO Otimizado**: Meta tags e estrutura semântica
 
-### 👥 **Depoimentos**
+## 🛠️ Stack Tecnológica
 
-- Testimonials reais de clientes
-- Sistema de avaliação com estrelas
-- Credibilidade e confiança da marca
-
-### 📖 **Sobre a AURA**
-
-- Missão da marca e valores
-- Estatísticas de clientes e avaliações
-- Diferenciais dos produtos naturais
-
-### 📞 **Call-to-Action**
-
-- Seção final incentivando compra
-- Botões de ação direcionados
-- Estatísticas da marca
-
-## 🛠️ Tecnologias Utilizadas
+### **Frontend**
 
 - **Next.js 15** - Framework React com App Router
-- **TypeScript** - Tipagem estática para maior confiabilidade
-- **Tailwind CSS** - Estilização utilitária e responsiva
-- **Next/Image** - Otimização automática de imagens
-- **Componentes Modulares** - Arquitetura escalável e reutilizável
+- **TypeScript** - Tipagem estática
+- **Tailwind CSS** - Estilização utilitária
+- **React 19** - Biblioteca de interface
+
+### **Backend & Integrações**
+
+- **Stripe** - Processamento de pagamentos
+- **API Routes** - Endpoints para checkout
+- **Context API** - Gerenciamento de estado
+
+### **Ferramentas de Desenvolvimento**
+
+- **ESLint** - Linting de código
+- **PostCSS** - Processamento de CSS
+- **Lucide React** - Ícones modernos
+
+## 📦 Produtos Incluídos
+
+O template inclui 7 produtos de skincare prontos para uso:
+
+1. **Hidratante Natural** - R$ 89,90
+2. **Sérum Antioxidante** - R$ 129,90
+3. **Kit Completo** - R$ 299,90
+4. **Água Micelar** - R$ 69,90
+5. **Máscara Facial** - R$ 99,90
+6. **Protetor Solar FPS 50** - R$ 79,90
+7. **Eye Patch Hidratante** - R$ 79,90
+
+Cada produto inclui: descrição, ingredientes, benefícios, categoria e status de estoque.
 
 ## 🚀 Como Executar
 
 ### Pré-requisitos
 
 - Node.js 18+
-- npm, yarn, pnpm ou bun
+- Conta Stripe (para pagamentos)
 
 ### Instalação
 
@@ -66,25 +77,26 @@ git clone [url-do-repositorio]
 
 # Instale as dependências
 npm install
-# ou
-yarn install
-# ou
-pnpm install
 ```
+
+### Configuração do Stripe
+
+1. Crie um arquivo `.env.local` na raiz do projeto:
+
+```env
+NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=pk_test_...
+STRIPE_SECRET_KEY=sk_test_...
+```
+
+2. Obtenha suas chaves no [Stripe Dashboard](https://dashboard.stripe.com)
 
 ### Desenvolvimento
 
 ```bash
 npm run dev
-# ou
-yarn dev
-# ou
-pnpm dev
-# ou
-bun dev
 ```
 
-Abra [http://localhost:3000](http://localhost:3000) no seu navegador para ver o resultado.
+Abra [http://localhost:3000](http://localhost:3000) no seu navegador.
 
 ### Build para Produção
 
@@ -93,42 +105,41 @@ npm run build
 npm start
 ```
 
-## 📱 Responsividade
-
-O projeto foi desenvolvido com abordagem **mobile-first**, garantindo experiência otimizada em:
-
-- **📱 Mobile**: 320px - 768px
-- **📱 Tablet**: 768px - 1024px
-- **💻 Desktop**: 1024px+
-
-## 🎨 Paleta de Cores
-
-- **Coral Principal**: #f2ba91 (coral-500)
-- **Coral Claro**: #fef9f5 (coral-50)
-- **Coral Escuro**: #ca7235 (coral-900)
-- **Cinza Neutro**: #f9fafb (gray-50)
-- **Texto**: #111827 (gray-900)
-
 ## 📁 Estrutura do Projeto
 
 ```
 src/
 ├── app/
-│   ├── globals.css          # Estilos globais e paleta coral
-│   ├── layout.tsx           # Layout principal com metadata
-│   └── page.tsx             # Página principal
+│   ├── api/checkout/        # API route para Stripe
+│   ├── cart/                # Página do carrinho
+│   ├── checkout/            # Página de checkout
+│   ├── product/[id]/       # Páginas de produto
+│   ├── products/            # Catálogo de produtos
+│   └── success/             # Página de sucesso
 ├── components/
-│   ├── Navigation.tsx       # Barra de navegação
-│   └── sections/
-│       ├── hero/            # Seção hero
-│       ├── features/        # Características da marca
-│       ├── products/        # Catálogo de produtos
-│       ├── about/           # Sobre a AURA
-│       ├── testimonials/    # Depoimentos
-│       ├── cta/             # Call-to-action
-│       └── footer/          # Rodapé
-└── public/                  # Imagens e assets
+│   ├── Navigation.tsx       # Navegação principal
+│   ├── PaymentForm.tsx     # Formulário de pagamento
+│   ├── StripeCheckoutButton.tsx # Botão de checkout
+│   └── sections/           # Seções da landing page
+├── contexts/
+│   └── CartContext.tsx     # Context do carrinho
+├── hooks/
+│   └── useStripeCheckout.ts # Hook para Stripe
+├── data/
+│   └── products.ts         # Dados dos produtos
+└── types/
+    ├── product.ts          # Tipos de produto
+    └── stripe.d.ts         # Tipos do Stripe
 ```
+
+## 🎯 Para Que Serve
+
+Este template foi desenvolvido especificamente para:
+
+- **Sites Pessoais de Vendas**: Ideal para influencers, consultoras de beleza e vendedores independentes
+- **E-commerce de Skincare**: Focado no nicho de produtos de cuidados com a pele
+- **Landing Pages de Produtos**: Páginas de conversão para vendas diretas
+- **Projetos de Beleza**: Sites para marcas de cosméticos e skincare
 
 ## 🚀 Deploy
 
@@ -139,18 +150,34 @@ src/
 npx vercel
 ```
 
-### Outras Plataformas
+### Configuração de Produção
 
-- **Netlify**: Conecte o repositório para deploy automático
-- **Railway**: Deploy com Docker
-- **AWS Amplify**: Deploy serverless
+1. Configure as variáveis de ambiente no painel do Vercel
+2. Use as chaves de produção do Stripe
+3. Configure o domínio personalizado
+
+## 🔧 Personalização
+
+### Alterando Produtos
+
+Edite o arquivo `src/data/products.ts` para:
+
+- Adicionar novos produtos
+- Modificar preços e descrições
+- Alterar categorias
+
+### Customizando Design
+
+- **Cores**: Modifique a paleta no `tailwind.config.js`
+- **Componentes**: Edite os arquivos em `src/components/sections/`
+- **Layout**: Personalize `src/app/layout.tsx`
 
 ## 📈 Performance
 
-- **Lighthouse Score**: 95+ em todas as métricas
-- **First Load JS**: 119 kB
-- **Core Web Vitals**: Otimizado
-- **Images**: Otimização automática com Next/Image
+- **Next.js 15**: Performance otimizada com App Router
+- **Stripe**: Checkout seguro e rápido
+- **Responsivo**: Mobile-first design
+- **SEO**: Meta tags otimizadas
 
 ## 🤝 Contribuição
 
@@ -166,4 +193,4 @@ Este projeto está sob a licença MIT. Veja o arquivo `LICENSE` para mais detalh
 
 ---
 
-Desenvolvido com ❤️ - Cuidados Naturais para Sua Pele
+**Template desenvolvido para facilitar a criação de sites de vendas de produtos de skincare** 🧴✨
